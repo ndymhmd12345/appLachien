@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work Finance Tracker</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-weight: 600;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* دخول الصفحة بانيميشن */
+        body {
+            animation: pageLoad 1s ease;
+        }
+
+        @keyframes pageLoad {
+            from {
+                opacity: 0;
+                transform: scale(0.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            animation: fadeDown 0.8s ease;
+        }
+
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            backdrop-filter: blur(12px);
+            transition: 0.4s;
+        }
+
+        .card:hover {
+            transform: scale(1.02) translateY(-3px);
+        }
+
+        input,
+        select,
+        button {
+            padding: 10px;
+            margin: 5px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            font-weight: bold;
+        }
+
+        button {
+            background: linear-gradient(45deg, #00c6ff, #0072ff);
+            color: black;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            color: white;
+        }
+
+        .list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .item:hover {
+            transform: translateX(5px);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .summary {
+            text-align: center;
+            font-size: 22px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        /* 🔍 السيرش */
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .search-box input {
+            flex: 1;
+        }
+
+        /* 📱 ريسبونسف */
+        @media (max-width: 600px) {
+            .item {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            input,
+            select,
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Finance Tracker</h1>
+
+        <div class="card">
+
+            <div class="search-box">
+                <input type="text" id="search" placeholder="🔍 ابحث بالتاريخ أو النوع..." oninput="render()">
+            </div>
+
+            <input type="number" id="amount" placeholder="Amount">
+
+            <select id="type">
+                <option value="فطار">فطار</option>
+                <option value="غدا / عشاء">غدا/عشاء</option>
+                <option value="شيبسي / عصير / بيبسي "> شيبسي / عصير</option>
+                <option value="اكرامية م العميل"> اكرامية</option>
+                <option value="مواصلات من البيت / ذهاب">مواصلات من البيت / ذهاب</option>
+                <option value="مواصلات من البيت / عودة">مواصلات من البيت / عودة</option>
+                <option value="مواصلات من المخزن / ذهاب">مواصلات من المخزن/ ذهاب</option>
+                <option value="مواصلات من المخزن / عودة">مواصلات من المخزن/ عودة</option>
+                <option value="ذهاب اوبر">Uber / ذهاب</option>
+                <option value="عودة اوبر">Uber / عودة</option>
+                <option value="ذهاب اندريفر">inDrive / ذهاب</option>
+                <option value="عودة اندريفر">inDrive / عودة</option>
+                <option value="ذهاب ديدي">DiDi / ذهاب</option>
+                <option value="عودة ديدي">DiDi / عودة</option>
+                <option value="كواصلات داخلية / ذهاب">مواصلات داخلية / ذهاب</option>
+                <option value="مواصلات داخلية / عودة">مواصلات داخلية / عودة</option>
+                <option value="المواصلات الزيادة / ذهاب ">المواصلات الزيادة / ذهاب</option>
+                <option value="المواصلات الزيادة / عودة">المواصلات الزيادة / عودة</option>
+                <option value="فلوس انا دفعتها من جيبي">فلوس انا دفعتها من جيبي</option>
+                <option value=" عهدة من الشركة">عهدة كم الشركة</option>
+                <option value=" تم سداد العهدة">تم سداد العهدة</option>
+                <option value="سلفة">سلفة من الشركة</option>
+                <option value="فلوس استلفتها من امي">فلوس استلفتها من امي</option>
+                <option value="تم سداد الفلوس اللى استلفتها من امي">تم سداد الفلوس اللى استلفتها من امي</option>
+                <option value="فلوس استلفتها من حد فى الشغل">فلوس استلفتها من حد فى الشغل</option>
+                <option value="تم سداد الفلوس اللى استلفتها من حد في الشغل">تم سداد الفلوس اللى استلفتها من حد في الشغل
+                </option>
+            </select>
+
+            <input type="date" id="date">
+            <input type="time" id="time">
+
+            <button onclick="addItem()">Add</button>
+        </div>
+
+        <div class="card list" id="list"></div>
+
+        <div class="summary">
+            Balance: <span id="balance">0</span> EGP
+        </div>
+
+    </div>
+
+    <script>
+
+        let data = JSON.parse(localStorage.getItem("financeData")) || [];
+
+        function saveData() {
+            localStorage.setItem("financeData", JSON.stringify(data));
+        }
+
+        function addItem() {
+            let amount = parseFloat(document.getElementById("amount").value);
+            let type = document.getElementById("type").value;
+            let date = document.getElementById("date").value;
+            let time = document.getElementById("time").value;
+
+            if (!amount || !date || !time) {
+                alert("Fill all fields");
+                return;
+            }
+
+            let item = { amount, type, date, time };
+            data.push(item);
+
+            saveData();
+            render();
+        }
+
+        function render() {
+            let list = document.getElementById("list");
+            let search = document.getElementById("search").value.toLowerCase();
+
+            list.innerHTML = "";
+
+            let balance = 0;
+
+            data.forEach((item, index) => {
+
+                if (
+                    item.type.toLowerCase().includes(search) ||
+                    item.date.includes(search)
+                ) {
+
+                    balance -= item.amount;
+
+                    let div = document.createElement("div");
+                    div.className = "item";
+
+                    div.innerHTML = `
+                <div>
+                    ${item.type} - ${item.amount} EGP <br>
+                    <small>${item.date} ${item.time}</small>
+                </div>
+                <button onclick="deleteItem(${index})">X</button>
+            `;
+
+                    list.appendChild(div);
+                }
+            });
+
+            document.getElementById("balance").innerText = balance;
+        }
+
+        function deleteItem(index) {
+            data.splice(index, 1);
+            saveData();
+            render();
+        }
+
+        render();
+
+    </script>
+<script type="module">
+
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js";
+
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyAjExzAUcmn99FB3Y4msuVms5EFjgJuTSM",
+        authDomain: "finance-tracker-f4ccf.firebaseapp.com",
+        projectId: "finance-tracker-f4ccf",
+        storageBucket: "finance-tracker-f4ccf.firebasestorage.app",
+        messagingSenderId: "85614753706",
+        appId: "1:85614753706:web:2e78749c3471bd02caddd3"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    /* نخلي Firebase متاح لباقي الكود */
+    window.db = db;
+    window.collection = collection;
+    window.addDoc = addDoc;
+    window.getDocs = getDocs;
+    window.deleteDoc = deleteDoc;
+    window.doc = doc;
+
+</script>
+
+</body>
+
+</html>
